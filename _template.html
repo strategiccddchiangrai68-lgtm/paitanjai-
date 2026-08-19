@@ -360,12 +360,20 @@
     width: 100%; font-size: 113px; font-weight: 700; color: var(--tag-ink);
     line-height: 1.15; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+  /* ตำแหน่งใช้สีเดียวกับชื่อ (--tag-ink) ไม่ใช่สีทอง เพราะพิมพ์ออกมาแล้วสีทองจางมากจนอ่านไม่ออก */
   .position-placeholder {
-    width: 100%; font-size: 54px; font-weight: 400; color: var(--tag-accent);
+    width: 100%; font-size: 54px; font-weight: 400; color: var(--tag-ink);
     margin-top: 0.1in; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .is-placeholder { color: #B7BFCB; font-style: italic; }
-  .fold-guide { position: absolute; top: 3.5in; left: 0; width: 12in; height: 0; border-top: 2px dashed #999; z-index: 5; }
+  /* เส้นประบอกรอยพับ 3 เส้น:
+     .mid = พับครึ่งกลางแผ่น (y = 3.5in) ให้เป็นทรงสามเหลี่ยม
+     .top / .bot = ขอบบน-ล่างของเนื้อป้าย เป็นแนวพับเก็บ "ส่วนเกิน" ของกระดาษ A4
+     (เหลือด้านละราว 1 ซม. หลังจากย่อลงพอดีหน้ากระดาษ) */
+  .fold-guide { position: absolute; left: 0; width: 12in; height: 0; border-top: 2px dashed #999; z-index: 5; }
+  .fold-guide.mid { top: 3.5in; }
+  .fold-guide.top { top: 0; }
+  .fold-guide.bot { top: auto; bottom: 0; border-top: none; border-bottom: 2px dashed #999; }
   .instructions-bar {
     width: 12in; background: #F1F3F6; border-top: 1px dashed #C7CCD4;
     padding: 0.12in 0.3in; display: flex; justify-content: space-between;
@@ -630,7 +638,9 @@
   <div class="stage-inner" id="stageInner">
     <div class="tag-sheet">
       <div class="tag-canvas">
-        <div class="fold-guide"></div>
+        <div class="fold-guide top"></div>
+        <div class="fold-guide mid"></div>
+        <div class="fold-guide bot"></div>
         <div class="face upper">
           <img class="logo-slot" src="__LOGO__" alt="โลโก้ พช.">
           <div class="text-block">
@@ -653,7 +663,7 @@
         <ol>
           <li>กรอกชื่อ-นามสกุล และตำแหน่ง ในฟอร์มบนหน้าเว็บ</li>
           <li>สั่งพิมพ์ไฟล์ PDF โดยตั้งค่าเป็น "Actual size" (ขนาดจริง)</li>
-          <li>เมื่อพิมพ์ออกมาแล้ว ให้พับตามเส้นประ จนเป็นรูปทรงสามเหลี่ยม</li>
+          <li>พับเก็บส่วนเกินตามเส้นประ<b>ขอบบน-ล่าง</b> แล้วพับครึ่งตามเส้นประ<b>เส้นกลาง</b> ให้เป็นทรงสามเหลี่ยม</li>
           <li>ใส่เข้าฐานสามเหลี่ยมพลาสติก ขนาดมาตรฐาน 3.5 x 12 นิ้ว</li>
         </ol>
       </div>

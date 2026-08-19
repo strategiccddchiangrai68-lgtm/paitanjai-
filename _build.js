@@ -24,6 +24,8 @@ const MAP = {
   '__LOGO__':         'logo.txt',
   '__THEME_BLUE__':   'theme_blue.txt',
   '__THEME_GOLD__':   'theme_gold.txt',
+  '__HTML2CANVAS__':  'html2canvas.js',
+  '__JSPDF__':        'jspdf.js',
 };
 
 let html = fs.readFileSync(path.join(__dirname, '_template.html'), 'utf8');

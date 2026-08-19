@@ -661,8 +661,10 @@
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<!-- ไลบรารีฝังไว้ในไฟล์เลย (html2canvas 1.4.1 + jsPDF 2.5.1)
+     ไม่พึ่ง CDN ภายนอก จึงใช้งานได้แม้เน็ตหน่วยงานบล็อก cdnjs หรือเปิดแบบออฟไลน์ -->
+<script>__HTML2CANVAS__</script>
+<script>__JSPDF__</script>
 <script>
 /* ============ constants ============ */
 const NAME_DEFAULT = 'ใส่ชื่อ นามสกุล ที่นี่!';

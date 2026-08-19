@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ป้ายทันใจ | ระบบสร้างป้ายตั้งโต๊ะสามเหลี่ยม สพจ.เชียงราย</title>
+<link rel="icon" type="image/png" href="__FAVICON__">
+<style>
+  @font-face {
+    font-family: 'TH Sarabun New';
+    src: url(__FONT_REGULAR__) format('truetype');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'TH Sarabun New';
+    src: url(__FONT_BOLD__) format('truetype');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    --navy: #10305F;
+    --navy-deep: #0B2545;
+    --navy-soft: #1B4682;
+    --gold: #F5B921;
+    --gold-soft: #FFD86B;
+    --page: #F3F8FD;
+    --hero: linear-gradient(135deg, #EDF4FD 0%, #E4EEFB 55%, #F6FAFF 100%);
+    --card: #FFFFFF;
+    --ink: #1F2937;
+    --muted: #6B7280;
+    --line: #E3EAF3;
+    --ok: #1E9E57;
+    --danger: #C22B2B;
+    --radius: 16px;
+    --shadow: 0 6px 24px rgba(16,48,95,0.08);
+    --shadow-lg: 0 12px 40px rgba(16,48,95,0.14);
+  }
+
+  * { box-sizing: border-box; }
+
+  /* the hidden attribute must beat display rules from .btn / .field etc. */
+  [hidden] { display: none !important; }
+
+  body {
+    font-family: 'TH Sarabun New', sans-serif;
+    background: var(--page);
+    color: var(--ink);
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.55;
+  }
+
+  .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; padding-top: 10px; padding-bottom: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 52px; height: 52px; }
+  .brand b { display: block; font-size: 30px; color: var(--navy); line-height: 1.1; }
+  .brand span { display: block; font-size: 17px; color: var(--muted); }
+
+  .site-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .site-nav button {
+    font-family: inherit; font-size: 20px; color: var(--muted);
+    background: none; border: none; cursor: pointer;
+    padding: 9px 15px; border-radius: 10px;
+  }
+  .site-nav button:hover { background: #EEF4FC; color: var(--navy); }
+  .site-nav button.is-active { color: var(--navy); font-weight: 700; background: #E8F0FB; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    font-family: inherit; font-size: 21px; font-weight: 700;
+    border-radius: 12px; padding: 13px 26px; cursor: pointer;
+    border: 1px solid transparent; display: inline-flex;
+    align-items: center; justify-content: center; gap: 8px;
+    transition: transform .06s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-navy { background: var(--navy); color: #fff; box-shadow: 0 6px 18px rgba(16,48,95,.25); }
+  .btn-navy:hover { background: var(--navy-soft); }
+  .btn-gold { background: var(--gold); color: #4A3300; box-shadow: 0 6px 18px rgba(245,185,33,.35); }
+  .btn-gold:hover { background: var(--gold-soft); }
+  .btn-outline { background: #fff; color: var(--navy); border-color: #CBD9EC; }
+  .btn-outline:hover { background: #F2F7FD; }
+  .btn-ghost { background: none; color: var(--muted); }
+  .btn-ghost:hover { color: var(--navy); }
+  .btn:disabled { opacity: .5; cursor: default; box-shadow: none; }
+  .btn-sm { font-size: 19px; padding: 9px 18px; border-radius: 10px; }
+
+  /* ---------- hero ---------- */
+  .hero { background: var(--hero); border-bottom: 1px solid var(--line); }
+  .hero .wrap {
+    display: grid; grid-template-columns: 1.05fr .95fr;
+    gap: 36px; align-items: center; padding-top: 44px; padding-bottom: 44px;
+  }
+  .hero h1 { margin: 0 0 12px; font-size: 62px; line-height: 1.12; color: var(--navy); }
+  .hero h1 .accent { color: var(--gold); }
+  .hero p { margin: 0 0 22px; font-size: 24px; color: #46536A; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero-art { display: flex; justify-content: center; }
+  .tent {
+    width: 100%; max-width: 420px; aspect-ratio: 12 / 4.4;
+    border-radius: 10px; position: relative; overflow: hidden;
+    background: var(--tent-bg, #fff) center/cover no-repeat;
+    box-shadow: var(--shadow-lg);
+    transform: perspective(900px) rotateX(8deg) rotateY(-12deg);
+    display: flex; align-items: center; gap: 14px; padding: 0 22px;
+  }
+  .tent img { width: 26%; max-width: 84px; }
+  .tent .tent-lines { flex: 1; }
+  .tent .tent-lines i, .tent .tent-lines u {
+    display: block; border-radius: 4px; text-decoration: none;
+  }
+  .tent .tent-lines i { height: 14px; background: rgba(16,48,95,.72); width: 78%; margin-bottom: 8px; }
+  .tent .tent-lines u { height: 8px; background: rgba(245,185,33,.85); width: 52%; }
+
+  /* ---------- how strip ---------- */
+  .how { margin-top: -26px; }
+  .how-inner {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); display: grid; grid-template-columns: repeat(3, 1fr);
+  }
+  .how-item { display: flex; align-items: center; gap: 14px; padding: 18px 22px; }
+  .how-item + .how-item { border-left: 1px solid var(--line); }
+  .ico {
+    width: 54px; height: 54px; border-radius: 15px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 25px; color: #fff; background: var(--navy);
+  }
+  .ico.gold { background: var(--gold); color: #4A3300; }
+  .how-item b { display: block; font-size: 22px; color: var(--navy); }
+  .how-item span { font-size: 18px; color: var(--muted); }
+
+  /* ---------- sections ---------- */
+  section.block { padding: 44px 0; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .sec-head h2 { margin: 0; font-size: 34px; color: var(--navy); }
+  .sec-head p { margin: 0; font-size: 19px; color: var(--muted); }
+
+  /* ---------- design gallery ---------- */
+  .design-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .design-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px; box-shadow: var(--shadow); text-align: left;
+    font-family: inherit; cursor: pointer;
+  }
+  .design-card:hover { box-shadow: var(--shadow-lg); }
+  .design-thumb {
+    width: 100%; aspect-ratio: 12 / 3.5; border-radius: 10px; overflow: hidden;
+    background: var(--thumb-bg, #fff) center/cover no-repeat;
+    border: 1px solid var(--line);
+    display: flex; align-items: center; gap: 8px; padding: 0 10px; margin-bottom: 10px;
+  }
+  .design-thumb img { width: 22%; max-width: 46px; }
+  .design-thumb .l { flex: 1; }
+  .design-thumb .l i, .design-thumb .l u {
+    display: block; border-radius: 3px; text-decoration: none;
+  }
+  .design-thumb .l i { height: 9px; width: 72%; background: rgba(16,48,95,.7); margin-bottom: 5px; }
+  .design-thumb .l u { height: 5px; width: 48%; background: rgba(245,185,33,.85); }
+  .design-card b { display: block; font-size: 22px; color: var(--navy); }
+  .design-card span { font-size: 18px; color: var(--muted); }
+
+  /* ---------- wizard ---------- */
+  .wizard-card {
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 20px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  .wizard-head {
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    padding: 16px 24px; border-bottom: 1px solid var(--line); background: #FBFDFF;
+  }
+  .stepper { display: flex; align-items: center; gap: 8px; flex: 1; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+  .stepper li { display: flex; align-items: center; gap: 8px; }
+  .stepper .dot {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: #E7EDF5; color: #90A0B6; font-weight: 700; font-size: 19px;
+  }
+  .stepper .lbl { font-size: 19px; color: var(--muted); }
+  .stepper li.is-active .dot { background: var(--navy); color: #fff; }
+  .stepper li.is-active .lbl { color: var(--navy); font-weight: 700; }
+  .stepper li.is-done .dot { background: var(--ok); color: #fff; }
+  .stepper .bar { width: 34px; height: 2px; background: #E1E8F1; border-radius: 2px; }
+
+  .wizard-body { padding: 24px; }
+  .step { display: none; }
+  .step.is-active { display: block; }
+  .step-grid { display: grid; grid-template-columns: 400px 1fr; gap: 22px; align-items: start; }
+  /* grid items default to min-width:auto, so the 12in tag sheet inside the preview
+     would force both columns to ~1216px and push the form off-screen on phones.
+     min-width:0 lets the column shrink and .preview-stage scroll internally. */
+  .step-grid > * { min-width: 0; }
+
+  .panel {
+    background: #fff; border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px;
+  }
+  .panel.soft { background: #FAFCFF; }
+  .panel h3 { margin: 0 0 14px; font-size: 25px; color: var(--navy); }
+
+  .field { display: block; margin-bottom: 14px; }
+  .field .lab { display: flex; justify-content: space-between; font-size: 19px; color: #4B5563; margin-bottom: 6px; }
+  .field .lab .req { color: var(--danger); }
+  .field input {
+    font-family: inherit; font-size: 21px; width: 100%;
+    padding: 12px 14px; border: 1px solid #CBD9EC; border-radius: 10px; color: var(--ink);
+    background: #fff;
+  }
+  .field input:focus { outline: none; border-color: var(--navy-soft); box-shadow: 0 0 0 3px rgba(27,70,130,.14); }
+  .counter { display: block; font-size: 16px; color: #9AA5B4; text-align: right; margin-top: 4px; }
+
+  .form-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .form-msg { font-size: 18px; color: var(--danger); }
+
+  /* people list */
+  .people-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 18px 0 8px; }
+  .people-head h4 { margin: 0; font-size: 21px; color: var(--navy); }
+  .link-danger { background: none; border: none; font-family: inherit; font-size: 18px; color: var(--danger); cursor: pointer; text-decoration: underline; }
+  .people-list { display: flex; flex-direction: column; gap: 8px; max-height: 340px; overflow-y: auto; }
+  .people-empty { font-size: 18px; color: #9AA5B4; padding: 12px; background: #F7FAFE; border-radius: 10px; text-align: center; }
+  .person-row {
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+    border: 1px solid var(--line); border-radius: 12px; background: #FBFDFF;
+  }
+  .person-row.is-editing { border-color: var(--gold); background: #FFFBF0; }
+  .person-row.is-dragging { opacity: .4; }
+  .person-row.is-drop-target { border-color: var(--navy-soft); box-shadow: 0 0 0 2px rgba(27,70,130,.2); }
+  .drag-handle { cursor: grab; touch-action: none; user-select: none; color: #AEB9C8; font-size: 20px; flex-shrink: 0; }
+  .drag-handle:active { cursor: grabbing; }
+  .person-row .idx { width: 26px; text-align: right; color: #9AA5B4; font-size: 16px; flex-shrink: 0; }
+  .person-row .info { flex: 1; min-width: 0; }
+  .person-row .info .n { display: block; font-weight: 700; color: var(--navy); font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .person-row .info .p { display: block; font-size: 17px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .person-row button {
+    font-family: inherit; font-size: 17px; background: #fff; color: #4B5563;
+    border: 1px solid #D6DFEB; border-radius: 9px; padding: 7px 13px; cursor: pointer; flex-shrink: 0;
+  }
+  .person-row .edit-btn:hover { border-color: var(--navy-soft); color: var(--navy); }
+  .person-row .delete-btn:hover { border-color: var(--danger); color: var(--danger); }
+  .warn { font-size: 17px; color: var(--danger); margin-top: 8px; }
+  .note-ok { font-size: 17px; color: var(--ok); }
+
+  /* preview */
+  .preview-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .preview-head h3 { margin: 0; }
+  .zoom { display: flex; align-items: center; gap: 4px; border: 1px solid #CBD9EC; border-radius: 999px; padding: 3px; background: #fff; }
+  .zoom button {
+    width: 33px; height: 33px; border-radius: 50%; border: none; background: #F0F5FC;
+    color: var(--navy); font-family: inherit; font-size: 20px; cursor: pointer; line-height: 1;
+  }
+  .zoom button:hover { background: #E1EBF8; }
+  .zoom span { font-size: 17px; color: var(--muted); min-width: 54px; text-align: center; }
+
+  /* stage keeps real size; only visual scale */
+  .preview-stage { overflow: auto; background: #F7FAFE; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .stage-inner { transform-origin: top left; }
+
+  /* off-screen but REAL layout — the sheet is parked here while capturing so it
+     always has non-zero size even when the active step is display:none */
+  .capture-host { position: fixed; left: -100000px; top: 0; width: 12in; }
+
+  /* ---------- theme picker ---------- */
+  .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
+  .theme-swatch {
+    background: #fff; border: 2px solid var(--line); border-radius: 14px;
+    padding: 10px; cursor: pointer; font-family: inherit; text-align: center;
+  }
+  .theme-swatch:hover { border-color: #C4D6EE; }
+  .theme-swatch.is-selected { border-color: var(--navy); background: #F1F6FD; }
+  .swatch-preview {
+    display: block;
+    width: 100%; height: 54px; border-radius: 9px; border: 1px solid rgba(0,0,0,.07);
+    position: relative; overflow: hidden; margin-bottom: 8px;
+    background-position: center; background-size: cover;
+  }
+  .swatch-preview .bar { position: absolute; left: 12%; right: 12%; bottom: 12px; height: 5px; border-radius: 3px; }
+  .swatch-label { display: block; font-size: 17px; color: #4B5563; line-height: 1.3; }
+  .theme-swatch.is-selected .swatch-label { color: var(--navy); font-weight: 700; }
+  .upload-row { margin-top: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .bg-msg { flex-basis: 100%; font-size: 17px; }
+  .bg-msg.is-warn { color: var(--danger); }
+  .bg-msg.is-ok { color: var(--ok); }
+
+  /* ---------- review ---------- */
+  .review-list { display: flex; flex-direction: column; gap: 8px; max-height: 340px; overflow: auto; }
+  .review-item { padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; background: #FBFDFF; }
+  .review-item b { color: var(--navy); font-size: 20px; }
+  .review-item span { display: block; font-size: 17px; color: var(--muted); }
+  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 20px; }
+  .kv:last-child { border-bottom: none; }
+  .kv span { color: var(--muted); }
+  .kv b { color: var(--navy); }
+
+  /* ---------- success ---------- */
+  .success { text-align: center; padding: 26px 16px; }
+  .success .check {
+    width: 96px; height: 96px; border-radius: 50%; background: var(--ok); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 52px;
+    margin: 0 auto 18px; box-shadow: 0 10px 30px rgba(30,158,87,.3);
+  }
+  .success h3 { margin: 0 0 6px; font-size: 34px; color: var(--navy); }
+  .success p { margin: 0 0 20px; color: var(--muted); }
+  .success .actions { display: flex; flex-direction: column; gap: 10px; max-width: 320px; margin: 0 auto; }
+  .tip { margin-top: 20px; font-size: 18px; color: var(--muted); }
+
+  .wizard-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 24px; border-top: 1px solid var(--line); background: #FBFDFF; flex-wrap: wrap;
+  }
+  .status { font-size: 18px; color: var(--muted); }
+  .status.is-error { color: var(--danger); }
+  .status.is-ok { color: var(--ok); }
+
+  /* ---------- features + footer ---------- */
+  .features { background: #EAF1FB; border-top: 1px solid var(--line); }
+  .features .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding-top: 26px; padding-bottom: 26px; }
+  .feat { display: flex; align-items: center; gap: 12px; }
+  .feat b { display: block; font-size: 21px; color: var(--navy); }
+  .feat span { font-size: 17px; color: var(--muted); }
+  .site-footer { background: var(--navy-deep); color: #C9D6EA; text-align: center; padding: 22px; font-size: 18px; }
+
+  /* ---------- the real tag sheet (physical size — DO NOT scale via CSS) ---------- */
+  .tag-sheet { width: 12in; background: #FFFFFF; position: relative; box-shadow: 0 4px 24px rgba(0,0,0,0.12); }
+  .tag-canvas {
+    width: 12in; height: 7in; position: relative; overflow: hidden;
+    --tag-ink: #0B2545; --tag-accent: #C9962C; --tag-bg: #FFFFFF;
+  }
+  .tag-canvas[data-theme="minimal"] { --tag-ink:#262626; --tag-accent:#8A94A6; --tag-bg:#FAFAFA; }
+  .tag-canvas[data-theme="nature"] { --tag-ink:#1B4332; --tag-accent:#52B788; --tag-bg:linear-gradient(135deg,#F3FFF6,#E4F7EA); }
+  .tag-canvas[data-theme="thai"] { --tag-ink:#6B0F1A; --tag-accent:#C9962C; --tag-bg:#FFF8E7; }
+  .tag-canvas[data-theme="royal"] { --tag-ink:#0A2647; --tag-accent:#5B7DB1; --tag-bg:linear-gradient(135deg,#EAF2FB,#D3E4F7); }
+  .tag-canvas[data-theme="floral-blue"] { --tag-ink:#0B2545; --tag-accent:#C9962C; --tag-bg:url(__THEME_BLUE__); }
+  .tag-canvas[data-theme="floral-gold"] { --tag-ink:#4B1F63; --tag-accent:#C9962C; --tag-bg:url(__THEME_GOLD__); }
+
+  .face {
+    width: 12in; height: 3.5in; position: absolute; left: 0;
+    display: flex; flex-direction: row; align-items: center; gap: 0.3in;
+    padding: 0.2in 0.45in;
+    background: var(--tag-bg); background-size: cover; background-position: center;
+  }
+  .face.upper { top: 0; transform: rotate(180deg); }
+  .face.lower { top: 3.5in; }
+  .logo-slot { flex-shrink: 0; width: 1.3in; height: 1.3in; object-fit: contain; }
+  .text-block { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .tag-canvas.has-custom-bg .text-block { background: rgba(255,255,255,.85); border-radius: 12px; padding: 0.15in 0.3in; }
+  .divider-line { height: 4px; width: 60%; background: linear-gradient(90deg, var(--tag-accent), var(--tag-ink)); border-radius: 2px; margin: 0 auto 0.2in; }
+  .name-placeholder {
+    width: 100%; font-size: 113px; font-weight: 700; color: var(--tag-ink);
+    line-height: 1.15; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .position-placeholder {
+    width: 100%; font-size: 54px; font-weight: 400; color: var(--tag-accent);
+    margin-top: 0.1in; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .is-placeholder { color: #B7BFCB; font-style: italic; }
+  .fold-guide { position: absolute; top: 3.5in; left: 0; width: 12in; height: 0; border-top: 2px dashed #999; z-index: 5; }
+  .instructions-bar {
+    width: 12in; background: #F1F3F6; border-top: 1px dashed #C7CCD4;
+    padding: 0.12in 0.3in; display: flex; justify-content: space-between;
+    align-items: center; gap: 0.3in; font-size: 9px; color: #666; line-height: 1.6;
+  }
+  .instructions-bar .label { flex-shrink: 0; font-size: 11px; font-weight: 700; color: #0B2545; }
+  .instructions-bar ol { margin: 0; padding-left: 1.1em; flex: 1; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1024px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 50px; }
+    .step-grid { grid-template-columns: 1fr; }
+    .how-inner { grid-template-columns: 1fr; }
+    .how-item + .how-item { border-left: none; border-top: 1px solid var(--line); }
+    .design-grid { grid-template-columns: 1fr 1fr; }
+    .features .wrap { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 19px; }
+    .hero h1 { font-size: 40px; }
+    .design-grid { grid-template-columns: 1fr; }
+    .features .wrap { grid-template-columns: 1fr; }
+    .site-nav { gap: 2px; }
+    .site-nav button { padding: 7px 10px; font-size: 18px; }
+    .brand b { font-size: 20px; }
+    .wizard-body { padding: 16px; }
+    .stepper .lbl { display: none; }
+    .stepper .bar { width: 18px; }
+    .field input { font-size: 19px; }
+    .btn { width: 100%; }
+    .wizard-foot .btn { width: auto; }
+  }
+
+  @media print {
+    body { background: none; }
+    .site-header, .hero, .how, .block.designs, .features, .site-footer,
+    .wizard-head, .wizard-foot, .panel.form-panel, .preview-head { display: none !important; }
+    .wizard-card { border: none; box-shadow: none; }
+    .wizard-body { padding: 0; }
+    .step-grid { grid-template-columns: 1fr; }
+    .preview-stage { overflow: visible; border: none; background: none; padding: 0; }
+    .stage-inner { transform: none !important; }
+    .capture-host { display: none !important; }
+    .tag-sheet { box-shadow: none; margin: 0 auto; }
+    @page { size: A4 landscape; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <img src="__APPICON__" alt="ป้ายทันใจ">
+      <div><b>ป้ายทันใจ</b><span>พช.เชียงราย</span></div>
+    </div>
+    <nav class="site-nav">
+      <button type="button" data-goto="top" class="is-active">หน้าหลัก</button>
+      <button type="button" data-goto="wizard">สร้างป้าย</button>
+      <button type="button" data-goto="designs">แบบป้าย</button>
+      <button type="button" data-goto="howto">วิธีใช้งาน</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>สร้างป้ายชื่อ<br><span class="accent">ง่ายในไม่กี่คลิก</span></h1>
+      <p>กรอกข้อมูล เลือกแบบ และดาวน์โหลดไฟล์<br>พร้อมพิมพ์ในไม่กี่วินาที</p>
+      <div class="hero-actions">
+        <button class="btn btn-navy" type="button" data-goto="wizard">เริ่มสร้างป้าย →</button>
+        <button class="btn btn-outline" type="button" data-goto="designs">ดูตัวอย่างป้าย</button>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="tent" id="heroTent">
+        <img src="__LOGO__" alt="">
+        <div class="tent-lines"><i></i><u></u></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap how">
+  <div class="how-inner">
+    <div class="how-item">
+      <div class="ico">✎</div>
+      <div><b>กรอกข้อมูล</b><span>ชื่อ-นามสกุล และตำแหน่ง</span></div>
+    </div>
+    <div class="how-item">
+      <div class="ico gold">▦</div>
+      <div><b>เลือกแบบป้าย</b><span>เลือกแบบที่คุณชอบ</span></div>
+    </div>
+    <div class="how-item">
+      <div class="ico">⎙</div>
+      <div><b>ดาวน์โหลดพร้อมพิมพ์</b><span>ได้ไฟล์ PDF พร้อมพิมพ์ทันที</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="block designs" id="designs">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>ตัวอย่างแบบป้าย</h2>
+      <p>เลือกแบบได้ในขั้นตอนที่ 2</p>
+    </div>
+    <div class="design-grid" id="designGrid"></div>
+  </div>
+</section>
+
+<section class="block" id="wizard">
+  <div class="wrap">
+    <div class="wizard-card">
+      <div class="wizard-head">
+        <ol class="stepper" id="stepper">
+          <li data-step="1"><span class="dot">1</span><span class="lbl">ข้อมูล</span></li>
+          <span class="bar"></span>
+          <li data-step="2"><span class="dot">2</span><span class="lbl">เลือกแบบ</span></li>
+          <span class="bar"></span>
+          <li data-step="3"><span class="dot">3</span><span class="lbl">ตรวจสอบ</span></li>
+          <span class="bar"></span>
+          <li data-step="4"><span class="dot">4</span><span class="lbl">ดาวน์โหลด</span></li>
+        </ol>
+      </div>
+
+      <div class="wizard-body">
+        <!-- STEP 1 -->
+        <div class="step is-active" data-step="1">
+          <div class="step-grid">
+            <div class="panel soft form-panel">
+              <h3>ข้อมูลบนป้าย</h3>
+              <label class="field">
+                <span class="lab"><span>ชื่อ-นามสกุล <b class="req">*</b></span></span>
+                <input id="nameInput" type="text" placeholder="เช่น สมชาย ใจดี" maxlength="60" autocomplete="off">
+                <span class="counter"><span id="nameCount">0</span> / 60</span>
+              </label>
+              <label class="field">
+                <span class="lab"><span>ตำแหน่ง</span></span>
+                <input id="positionInput" type="text" placeholder="เช่น พัฒนาการอำเภอ" maxlength="80" autocomplete="off">
+                <span class="counter"><span id="posCount">0</span> / 80</span>
+              </label>
+              <div class="form-actions">
+                <button id="addPersonBtn" class="btn btn-gold btn-sm" type="button">+ เพิ่มคน</button>
+                <button id="cancelEditBtn" class="btn btn-ghost btn-sm" type="button" hidden>ยกเลิกการแก้ไข</button>
+                <span id="formStatus" class="form-msg"></span>
+              </div>
+
+              <div class="people-head">
+                <h4>รายชื่อที่เพิ่มแล้ว (<span id="peopleCount">0</span> คน)</h4>
+                <button id="clearAllBtn" class="link-danger" type="button">ล้างทั้งหมด</button>
+              </div>
+              <div id="peopleCountWarning" class="warn" hidden></div>
+              <div id="peopleList" class="people-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="preview-head">
+                <h3>ตัวอย่างป้าย</h3>
+                <div class="zoom">
+                  <button type="button" id="zoomOut">−</button>
+                  <span id="zoomLabel">100%</span>
+                  <button type="button" id="zoomIn">+</button>
+                </div>
+              </div>
+              <div class="preview-stage" id="stage1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step" data-step="2">
+          <div class="step-grid">
+            <div class="panel soft">
+              <h3>เลือกแบบป้ายที่คุณต้องการ</h3>
+              <div class="theme-grid" id="themeGallery"></div>
+              <div class="upload-row">
+                <label class="btn btn-outline btn-sm" style="cursor:pointer">
+                  อัปโหลดพื้นหลังเอง (.jpg/.png)
+                  <input id="bgUploadInput" type="file" accept="image/png,image/jpeg" style="display:none">
+                </label>
+                <button id="clearBgBtn" class="btn btn-ghost btn-sm" type="button" hidden>ล้างพื้นหลังที่อัปโหลด</button>
+                <span id="bgMessage" class="bg-msg"></span>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="preview-head"><h3>ตัวอย่างป้าย</h3></div>
+              <div class="preview-stage" id="stage2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step" data-step="3">
+          <div class="step-grid">
+            <div class="panel soft">
+              <h3>ตรวจสอบข้อมูล</h3>
+              <div class="kv"><span>จำนวนป้าย</span><b><span id="sumCount">0</span> ป้าย</b></div>
+              <div class="kv"><span>แบบป้าย</span><b id="sumTheme">-</b></div>
+              <div class="kv"><span>ขนาดต่อหน้า</span><b>12 × 3.5 นิ้ว</b></div>
+              <div class="people-head"><h4>รายชื่อทั้งหมด</h4></div>
+              <div class="review-list" id="reviewList"></div>
+            </div>
+            <div class="panel">
+              <div class="preview-head"><h3>ตัวอย่างป้าย</h3></div>
+              <div class="preview-stage" id="stage3"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step" data-step="4">
+          <div class="success">
+            <div class="check">✓</div>
+            <h3>สร้างป้ายเรียบร้อยแล้ว</h3>
+            <p id="successMsg">ป้ายของคุณพร้อมพิมพ์แล้ว</p>
+            <div class="actions">
+              <button id="downloadAgainBtn" class="btn btn-navy" type="button">⬇ ดาวน์โหลด PDF อีกครั้ง</button>
+              <button id="restartBtn" class="btn btn-outline" type="button">＋ สร้างป้ายใหม่</button>
+            </div>
+            <div class="tip">แนะนำ: พิมพ์ด้วยกระดาษอาร์ตมัน 160–200 แกรม และตั้งค่าเครื่องพิมพ์เป็น "Actual size" เพื่อให้ได้ขนาดตรง 3.5×12 นิ้ว</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-foot">
+        <button id="backBtn" class="btn btn-outline btn-sm" type="button" hidden>← ย้อนกลับ</button>
+        <span id="generateStatus" class="status"></span>
+        <button id="nextBtn" class="btn btn-gold" type="button">ไปต่อ →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="howto">
+  <div class="wrap">
+    <div class="sec-head"><h2>วิธีใช้งาน</h2></div>
+    <div class="how-inner">
+      <div class="how-item"><div class="ico">1</div><div><b>กรอกชื่อและกด "เพิ่มคน"</b><span>เพิ่มได้หลายคน (แนะนำไม่เกิน 10 คนต่อครั้ง)</span></div></div>
+      <div class="how-item"><div class="ico gold">2</div><div><b>เลือกแบบป้าย</b><span>มี 7 แบบ หรืออัปโหลดพื้นหลังเอง</span></div></div>
+      <div class="how-item"><div class="ico">3</div><div><b>พับและใส่ฐาน</b><span>พับตามเส้นประ ใส่ฐานสามเหลี่ยม 3.5×12 นิ้ว</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="wrap">
+    <div class="feat"><div class="ico">✦</div><div><b>ใช้งานง่าย</b><span>ไม่ต้องมีทักษะด้านออกแบบ</span></div></div>
+    <div class="feat"><div class="ico gold">◷</div><div><b>รวดเร็ว</b><span>สร้างป้ายได้ภายใน 1 นาที</span></div></div>
+    <div class="feat"><div class="ico">⎙</div><div><b>พร้อมพิมพ์</b><span>ไฟล์ PDF คมชัด พิมพ์ได้ทันที</span></div></div>
+    <div class="feat"><div class="ico gold">🛡</div><div><b>ปลอดภัย</b><span>ข้อมูลอยู่ในเครื่องคุณ 100%</span></div></div>
+  </div>
+</section>
+
+<footer class="site-footer">พัฒนาโดย สำนักงานพัฒนาชุมชนจังหวัดเชียงราย</footer>
+
+<div id="captureHost" class="capture-host"></div>
+
+<!-- the single real tag sheet, moved between steps by JS -->
+<div id="tagSheetHost" hidden>
+  <div class="stage-inner" id="stageInner">
+    <div class="tag-sheet">
+      <div class="tag-canvas">
+        <div class="fold-guide"></div>
+        <div class="face upper">
+          <img class="logo-slot" src="__LOGO__" alt="โลโก้ พช.">
+          <div class="text-block">
+            <div class="divider-line"></div>
+            <div class="name-placeholder js-name is-placeholder">ใส่ชื่อ นามสกุล ที่นี่!</div>
+            <div class="position-placeholder js-position is-placeholder">ใส่ตำแหน่งที่นี่!</div>
+          </div>
+        </div>
+        <div class="face lower">
+          <img class="logo-slot" src="__LOGO__" alt="โลโก้ พช.">
+          <div class="text-block">
+            <div class="divider-line"></div>
+            <div class="name-placeholder js-name is-placeholder">ใส่ชื่อ นามสกุล ที่นี่!</div>
+            <div class="position-placeholder js-position is-placeholder">ใส่ตำแหน่งที่นี่!</div>
+          </div>
+        </div>
+      </div>
+      <div class="instructions-bar">
+        <div class="label">คำอธิบายการใช้งานป้ายชื่อ<br>3.5x12 นิ้ว</div>
+        <ol>
+          <li>กรอกชื่อ-นามสกุล และตำแหน่ง ในฟอร์มบนหน้าเว็บ</li>
+          <li>สั่งพิมพ์ไฟล์ PDF โดยตั้งค่าเป็น "Actual size" (ขนาดจริง)</li>
+          <li>เมื่อพิมพ์ออกมาแล้ว ให้พับตามเส้นประ จนเป็นรูปทรงสามเหลี่ยม</li>
+          <li>ใส่เข้าฐานสามเหลี่ยมพลาสติก ขนาดมาตรฐาน 3.5 x 12 นิ้ว</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ============ constants ============ */
+const NAME_DEFAULT = 'ใส่ชื่อ นามสกุล ที่นี่!';
+const POSITION_DEFAULT = 'ใส่ตำแหน่งที่นี่!';
+const NAME_MAX_PX = 113, NAME_MIN_PX = 50;      /* 113px ~ 3cm ที่ 96dpi */
+const POSITION_MAX_PX = 54, POSITION_MIN_PX = 26;
+const MAX_RECOMMENDED_PEOPLE = 10;
+const PX_PER_IN = 96;
+
+const THEMES = [
+  { key:'floral-blue', label:'แบบที่ 01 · ดอกไม้ น้ำเงิน-ทอง', bg:'url(__THEME_BLUE__)', accent:'#C9962C' },
+  { key:'floral-gold', label:'แบบที่ 02 · ดอกไม้ ทอง-ม่วง', bg:'url(__THEME_GOLD__)', accent:'#C9962C' },
+  { key:'classic',     label:'แบบที่ 03 · น้ำเงิน-ทอง ราชการ', bg:'#FFFFFF', accent:'#C9962C' },
+  { key:'royal',       label:'แบบที่ 04 · น้ำเงินหลวง', bg:'linear-gradient(135deg,#EAF2FB,#D3E4F7)', accent:'#5B7DB1' },
+  { key:'thai',        label:'แบบที่ 05 · มะรูน-ทอง', bg:'#FFF8E7', accent:'#C9962C' },
+  { key:'nature',      label:'แบบที่ 06 · เขียวธรรมชาติ', bg:'linear-gradient(135deg,#F3FFF6,#E4F7EA)', accent:'#52B788' },
+  { key:'minimal',     label:'แบบที่ 07 · มินิมอลขาว-เทา', bg:'#FAFAFA', accent:'#8A94A6' },
+];
+
+/* ============ elements ============ */
+const nameInput = document.getElementById('nameInput');
+const positionInput = document.getElementById('positionInput');
+const nameCount = document.getElementById('nameCount');
+const posCount = document.getElementById('posCount');
+const nameEls = document.querySelectorAll('.js-name');
+const positionEls = document.querySelectorAll('.js-position');
+const tagSheet = document.querySelector('.tag-sheet');
+const stageInner = document.getElementById('stageInner');
+const tagCanvas = document.querySelector('.tag-canvas');
+const faceEls = document.querySelectorAll('.face');
+
+const addPersonBtn = document.getElementById('addPersonBtn');
+const cancelEditBtn = document.getElementById('cancelEditBtn');
+const formStatus = document.getElementById('formStatus');
+const clearAllBtn = document.getElementById('clearAllBtn');
+const peopleListEl = document.getElementById('peopleList');
+const peopleCountEl = document.getElementById('peopleCount');
+const peopleCountWarningEl = document.getElementById('peopleCountWarning');
+const generateStatus = document.getElementById('generateStatus');
+const backBtn = document.getElementById('backBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+/* ============ auto-fit ============ */
+function fitSingleLine(el, maxPx, minPx) {
+  el.style.whiteSpace = 'nowrap';
+  el.style.wordBreak = 'normal';
+  let size = maxPx;
+  el.style.fontSize = size + 'px';
+  while (size > minPx && el.scrollWidth > el.clientWidth) {
+    size -= 1;
+    el.style.fontSize = size + 'px';
+  }
+  return el.scrollWidth <= el.clientWidth;
+}
+function fitWithWrap(el, minPx) {
+  el.style.fontSize = minPx + 'px';
+  el.style.whiteSpace = 'normal';
+  el.style.wordBreak = 'break-word';
+}
+function autoFit(el, maxPx, minPx) {
+  if (!fitSingleLine(el, maxPx, minPx)) fitWithWrap(el, minPx);
+}
+function applyToPreview(nameVal, posVal) {
+  nameEls.forEach(el => {
+    el.textContent = nameVal || NAME_DEFAULT;
+    el.classList.toggle('is-placeholder', !nameVal);
+    autoFit(el, NAME_MAX_PX, NAME_MIN_PX);
+  });
+  positionEls.forEach(el => {
+    el.textContent = posVal || POSITION_DEFAULT;
+    el.classList.toggle('is-placeholder', !posVal);
+    autoFit(el, POSITION_MAX_PX, POSITION_MIN_PX);
+  });
+}
+function render() {
+  applyToPreview(nameInput.value.trim(), positionInput.value.trim());
+  nameCount.textContent = nameInput.value.length;
+  posCount.textContent = positionInput.value.length;
+}
+nameInput.addEventListener('input', render);
+positionInput.addEventListener('input', render);
+
+/* ============ people ============ */
+let people = [];
+let editingIndex = -1;
+
+function escapeHtml(str) {
+  return (str || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function setFormStatus(t) { formStatus.textContent = t || ''; }
+
+function renderPeopleList() {
+  peopleCountEl.textContent = people.length;
+  if (people.length > MAX_RECOMMENDED_PEOPLE) {
+    peopleCountWarningEl.hidden = false;
+    peopleCountWarningEl.textContent = '⚠ มี ' + people.length + ' คนแล้ว (ปกติใช้งานไม่เกิน ' + MAX_RECOMMENDED_PEOPLE + ' คนต่อครั้ง) ยังสร้าง PDF ได้ตามปกติ แต่อาจใช้เวลานานขึ้น';
+  } else {
+    peopleCountWarningEl.hidden = true;
+  }
+  if (people.length === 0) {
+    peopleListEl.innerHTML = '<div class="people-empty">ยังไม่มีรายชื่อ — กรอกข้อมูลด้านบนแล้วกด "เพิ่มคน"</div>';
+    return;
+  }
+  peopleListEl.innerHTML = people.map((p, i) =>
+    '<div class="person-row' + (i === editingIndex ? ' is-editing' : '') + '" data-idx="' + i + '">' +
+      '<span class="drag-handle" title="ลากเพื่อจัดลำดับใหม่">⠿</span>' +
+      '<span class="idx">' + (i + 1) + '</span>' +
+      '<span class="info"><span class="n">' + escapeHtml(p.name) + '</span>' +
+      '<span class="p">' + (escapeHtml(p.position) || '(ไม่ระบุตำแหน่ง)') + '</span></span>' +
+      '<button type="button" class="edit-btn" data-action="edit" data-idx="' + i + '">แก้ไข</button>' +
+      '<button type="button" class="delete-btn" data-action="delete" data-idx="' + i + '">ลบ</button>' +
+    '</div>'
+  ).join('');
+}
+
+function enterEditMode(idx) {
+  editingIndex = idx;
+  nameInput.value = people[idx].name;
+  positionInput.value = people[idx].position;
+  addPersonBtn.textContent = 'บันทึกการแก้ไข';
+  cancelEditBtn.hidden = false;
+  setFormStatus('');
+  render(); renderPeopleList(); nameInput.focus();
+}
+function exitEditMode() {
+  editingIndex = -1;
+  addPersonBtn.textContent = '+ เพิ่มคน';
+  cancelEditBtn.hidden = true;
+}
+
+addPersonBtn.addEventListener('click', () => {
+  const n = nameInput.value.trim(), p = positionInput.value.trim();
+  if (!n) { setFormStatus('กรุณากรอกชื่อ-นามสกุลก่อนกดเพิ่มคน'); nameInput.focus(); return; }
+  if (editingIndex === -1) people.push({ name: n, position: p });
+  else { people[editingIndex] = { name: n, position: p }; exitEditMode(); }
+  setFormStatus('');
+  nameInput.value = ''; positionInput.value = '';
+  render(); renderPeopleList(); nameInput.focus();
+});
+
+cancelEditBtn.addEventListener('click', () => {
+  exitEditMode();
+  nameInput.value = ''; positionInput.value = '';
+  setFormStatus(''); render(); renderPeopleList();
+});
+
+peopleListEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const idx = Number(btn.dataset.idx);
+  if (btn.dataset.action === 'edit') enterEditMode(idx);
+  else {
+    people.splice(idx, 1);
+    if (editingIndex === idx) { exitEditMode(); nameInput.value=''; positionInput.value=''; render(); }
+    else if (editingIndex > idx) editingIndex -= 1;
+    renderPeopleList();
+  }
+});
+
+clearAllBtn.addEventListener('click', () => {
+  if (people.length === 0) return;
+  if (!confirm('ต้องการล้างรายชื่อทั้งหมด ' + people.length + ' คนหรือไม่? การกระทำนี้ย้อนกลับไม่ได้')) return;
+  people = []; exitEditMode();
+  nameInput.value=''; positionInput.value='';
+  render(); renderPeopleList();
+});
+
+/* drag reorder (Pointer Events — works with mouse and touch) */
+let dragSourceIdx = null, dragOverRow = null;
+function clearDragVisuals() {
+  peopleListEl.querySelectorAll('.person-row').forEach(r => r.classList.remove('is-dragging','is-drop-target'));
+}
+peopleListEl.addEventListener('pointerdown', (e) => {
+  const h = e.target.closest('.drag-handle');
+  if (!h) return;
+  const row = h.closest('.person-row');
+  dragSourceIdx = Number(row.dataset.idx);
+  row.classList.add('is-dragging');
+  h.setPointerCapture(e.pointerId);
+  e.preventDefault();
+});
+peopleListEl.addEventListener('pointermove', (e) => {
+  if (dragSourceIdx === null) return;
+  const over = document.elementFromPoint(e.clientX, e.clientY);
+  const row = over && over.closest('.person-row');
+  if (dragOverRow && dragOverRow !== row) dragOverRow.classList.remove('is-drop-target');
+  if (row && Number(row.dataset.idx) !== dragSourceIdx) { row.classList.add('is-drop-target'); dragOverRow = row; }
+  else dragOverRow = null;
+});
+function finishDrag() {
+  if (dragSourceIdx === null) return;
+  if (dragOverRow) {
+    const t = Number(dragOverRow.dataset.idx);
+    const [moved] = people.splice(dragSourceIdx, 1);
+    people.splice(t, 0, moved);
+    if (editingIndex === dragSourceIdx) editingIndex = t;
+    else if (editingIndex !== -1) {
+      if (dragSourceIdx < editingIndex && t >= editingIndex) editingIndex -= 1;
+      else if (dragSourceIdx > editingIndex && t <= editingIndex) editingIndex += 1;
+    }
+  }
+  dragSourceIdx = null; dragOverRow = null;
+  clearDragVisuals(); renderPeopleList();
+}
+peopleListEl.addEventListener('pointerup', finishDrag);
+peopleListEl.addEventListener('pointercancel', () => {
+  dragSourceIdx = null; dragOverRow = null; clearDragVisuals();
+});
+
+/* ============ themes ============ */
+let currentTheme = 'floral-blue';
+let hasCustomBg = false;
+const themeGalleryEl = document.getElementById('themeGallery');
+const designGridEl = document.getElementById('designGrid');
+const bgUploadInput = document.getElementById('bgUploadInput');
+const clearBgBtn = document.getElementById('clearBgBtn');
+const bgMessageEl = document.getElementById('bgMessage');
+
+function swatchMarkup(t, selected) {
+  return '<button type="button" class="theme-swatch' + (selected ? ' is-selected' : '') + '" data-theme-key="' + t.key + '">' +
+    '<span class="swatch-preview" style="background:' + t.bg + ';background-size:cover;background-position:center">' +
+      '<span class="bar" style="background:' + t.accent + '"></span>' +
+    '</span><span class="swatch-label">' + t.label + '</span></button>';
+}
+function renderThemeGallery() {
+  themeGalleryEl.innerHTML = THEMES.map(t => swatchMarkup(t, !hasCustomBg && t.key === currentTheme)).join('');
+}
+function renderDesignGrid() {
+  designGridEl.innerHTML = THEMES.slice(0, 3).map(t =>
+    '<button type="button" class="design-card" data-theme-key="' + t.key + '">' +
+      '<span class="design-thumb" style="background:' + t.bg + ';background-size:cover;background-position:center">' +
+        '<img src="__LOGO__" alt=""><span class="l"><i></i><u></u></span>' +
+      '</span>' +
+      '<b>' + t.label.split(' · ')[0] + '</b><span>' + t.label.split(' · ')[1] + '</span>' +
+    '</button>').join('');
+}
+function setBgMessage(text, kind) {
+  bgMessageEl.textContent = text || '';
+  bgMessageEl.className = 'bg-msg' + (kind ? ' ' + kind : '');
+}
+function applyTheme(key) {
+  currentTheme = key;
+  hasCustomBg = false;
+  tagCanvas.dataset.theme = key === 'classic' ? '' : key;
+  tagCanvas.classList.remove('has-custom-bg');
+  faceEls.forEach(f => { f.style.backgroundImage = ''; });
+  clearBgBtn.hidden = true;
+  setBgMessage('');
+  renderThemeGallery();
+  const t = THEMES.find(x => x.key === key);
+  if (t) document.getElementById('heroTent').style.background = t.bg + ' center/cover no-repeat';
+}
+themeGalleryEl.addEventListener('click', (e) => {
+  const b = e.target.closest('.theme-swatch');
+  if (b) applyTheme(b.dataset.themeKey);
+});
+designGridEl.addEventListener('click', (e) => {
+  const b = e.target.closest('.design-card');
+  if (!b) return;
+  applyTheme(b.dataset.themeKey);
+  goStep(2);
+});
+
+/* custom background upload — 300dpi guidance for 12x3.5in */
+const MIN_BG_W = 3600, MIN_BG_H = 1050, LOW_RES_RATIO = 0.6;
+bgUploadInput.addEventListener('change', () => {
+  const file = bgUploadInput.files && bgUploadInput.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const dataUrl = reader.result;
+    const img = new Image();
+    img.onload = () => {
+      faceEls.forEach(f => { f.style.backgroundImage = 'url(' + dataUrl + ')'; });
+      tagCanvas.dataset.theme = '';
+      tagCanvas.classList.add('has-custom-bg');
+      hasCustomBg = true;
+      clearBgBtn.hidden = false;
+      renderThemeGallery();
+      if (img.naturalWidth / MIN_BG_W < LOW_RES_RATIO || img.naturalHeight / MIN_BG_H < LOW_RES_RATIO) {
+        setBgMessage('⚠ รูปนี้ ' + img.naturalWidth + '×' + img.naturalHeight + 'px ความละเอียดต่ำกว่าที่แนะนำสำหรับพิมพ์ 300dpi ที่ขนาด 12×3.5 นิ้ว (ต้องการ ~' + MIN_BG_W + '×' + MIN_BG_H + 'px) พิมพ์ออกมาอาจเบลอ', 'is-warn');
+      } else {
+        setBgMessage('ใช้พื้นหลัง ' + img.naturalWidth + '×' + img.naturalHeight + 'px — ความละเอียดเพียงพอสำหรับพิมพ์ 300dpi', 'is-ok');
+      }
+    };
+    img.src = dataUrl;
+  };
+  reader.readAsDataURL(file);
+});
+clearBgBtn.addEventListener('click', () => { bgUploadInput.value = ''; applyTheme(currentTheme); });
+
+/* ============ preview stage (visual zoom only) ============ */
+let zoom = 0.34;
+const zoomLabel = document.getElementById('zoomLabel');
+function applyZoom() {
+  stageInner.style.transform = 'scale(' + zoom + ')';
+  const host = stageInner.parentElement;
+  if (host && host.classList.contains('preview-stage')) {
+    host.style.height = (tagSheet.offsetHeight * zoom + 24) + 'px';
+  }
+  zoomLabel.textContent = Math.round(zoom / 0.34 * 100) + '%';
+}
+document.getElementById('zoomIn').addEventListener('click', () => { zoom = Math.min(zoom + 0.08, 1); applyZoom(); });
+document.getElementById('zoomOut').addEventListener('click', () => { zoom = Math.max(zoom - 0.08, 0.14); applyZoom(); });
+
+function moveStageTo(stepNum) {
+  const target = document.getElementById('stage' + stepNum);
+  if (target && stageInner.parentElement !== target) target.appendChild(stageInner);
+  applyZoom();
+}
+
+/* ============ wizard ============ */
+let step = 1;
+function goStep(n) {
+  step = n;
+  document.querySelectorAll('.step').forEach(s => s.classList.toggle('is-active', Number(s.dataset.step) === n));
+  document.querySelectorAll('#stepper li').forEach(li => {
+    const v = Number(li.dataset.step);
+    li.classList.toggle('is-active', v === n);
+    li.classList.toggle('is-done', v < n);
+  });
+  backBtn.hidden = (n === 1 || n === 4);
+  nextBtn.hidden = (n === 4);
+  nextBtn.textContent = n === 3 ? 'ยืนยันและสร้าง PDF ⬇' : 'ไปต่อ →';
+  nextBtn.className = 'btn ' + (n === 3 ? 'btn-navy' : 'btn-gold');
+  if (n <= 3) moveStageTo(n);
+  /* on the later steps the form is usually empty (it clears after "เพิ่มคน"),
+     so preview the first real person instead of the grey placeholder */
+  if (n === 2 && !nameInput.value.trim() && people.length) {
+    applyToPreview(people[0].name, people[0].position);
+  }
+  if (n === 3) renderReview();
+  document.getElementById('wizard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function renderReview() {
+  document.getElementById('sumCount').textContent = people.length;
+  const t = THEMES.find(x => x.key === currentTheme);
+  document.getElementById('sumTheme').textContent = hasCustomBg ? 'พื้นหลังที่อัปโหลดเอง' : (t ? t.label : '-');
+  document.getElementById('reviewList').innerHTML = people.length
+    ? people.map((p, i) => '<div class="review-item"><b>' + (i+1) + '. ' + escapeHtml(p.name) + '</b><span>' + (escapeHtml(p.position) || '(ไม่ระบุตำแหน่ง)') + '</span></div>').join('')
+    : '<div class="people-empty">ยังไม่มีรายชื่อ</div>';
+  if (people.length) applyToPreview(people[0].name, people[0].position);
+}
+backBtn.addEventListener('click', () => goStep(Math.max(1, step - 1)));
+nextBtn.addEventListener('click', () => {
+  if (step === 1) {
+    if (people.length === 0) {
+      const n = nameInput.value.trim();
+      if (!n) { setStatus('กรุณาเพิ่มรายชื่ออย่างน้อย 1 คนก่อนไปต่อ', 'is-error'); nameInput.focus(); return; }
+      addPersonBtn.click();
+    }
+    setStatus(''); goStep(2);
+  } else if (step === 2) { setStatus(''); goStep(3); }
+  else if (step === 3) { generateAllPdfs(); }
+});
+document.getElementById('restartBtn').addEventListener('click', () => {
+  people = []; exitEditMode();
+  nameInput.value=''; positionInput.value='';
+  render(); renderPeopleList(); setStatus(''); goStep(1);
+});
+document.getElementById('downloadAgainBtn').addEventListener('click', () => generateAllPdfs(true));
+
+/* nav buttons */
+document.querySelectorAll('[data-goto]').forEach(b => {
+  b.addEventListener('click', () => {
+    const id = b.dataset.goto;
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('.site-nav button').forEach(x => x.classList.toggle('is-active', x === b));
+  });
+});
+
+/* ============ PDF ============ */
+function setStatus(text, kind) {
+  generateStatus.textContent = text || '';
+  generateStatus.className = 'status' + (kind ? ' ' + kind : '');
+}
+function addImageToPdf(pdf, imgData, isFirst) {
+  /* offsetWidth/offsetHeight are NOT affected by the preview's CSS scale,
+     so the physical 12x7in geometry stays correct no matter the zoom level. */
+  const contentWIn = tagSheet.offsetWidth / PX_PER_IN;
+  const contentHIn = tagSheet.offsetHeight / PX_PER_IN;
+  if (!isFirst) pdf.addPage('a4', 'landscape');
+  const pageW = pdf.internal.pageSize.getWidth();
+  const pageH = pdf.internal.pageSize.getHeight();
+  const margin = 0.15;
+  const scale = Math.min((pageW - margin*2) / contentWIn, (pageH - margin*2) / contentHIn, 1);
+  const w = contentWIn * scale, h = contentHIn * scale;
+  pdf.addImage(imgData, 'PNG', (pageW - w)/2, (pageH - h)/2, w, h);
+  return { w, h, scale };
+}
+
+async function generateAllPdfs(silent) {
+  if (people.length === 0) { setStatus('ยังไม่มีรายชื่อ', 'is-error'); return; }
+  nextBtn.disabled = true; backBtn.disabled = true;
+  const savedName = nameInput.value, savedPos = positionInput.value;
+  const savedZoom = zoom;
+  const savedParent = stageInner.parentElement;
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    /* Park the sheet in an always-rendered off-screen host and drop the preview
+       scale: on step 4 the stage sits inside a display:none step, which would
+       make the sheet 0x0 and break the capture (and the PDF geometry). */
+    document.getElementById('captureHost').appendChild(stageInner);
+    stageInner.style.transform = 'scale(1)';
+    await new Promise(r => setTimeout(r, 0));
+
+    const { jsPDF } = window.jspdf;
+    let pdf = null, last = null;
+    for (let i = 0; i < people.length; i++) {
+      const p = people[i];
+      setStatus('กำลังสร้างป้ายที่ ' + (i+1) + '/' + people.length + ': ' + p.name);
+      applyToPreview(p.name, p.position);
+      /* NOTE: requestAnimationFrame never fires in a background tab and would hang
+         the whole batch; setTimeout always fires. autoFit() already forced reflow. */
+      await new Promise(r => setTimeout(r, 0));
+      const canvas = await html2canvas(tagSheet, {
+        scale: 3, backgroundColor: '#ffffff',
+        /* html2canvas clones the whole document; hidden panels (e.g. the gradient
+           theme swatches in the inactive step) have zero size and make it throw a
+           harmless "non-finite addColorStop". The sheet lives in #captureHost, so
+           skipping the page chrome removes that noise and speeds up the clone. */
+        ignoreElements: (el) => el.id === 'wizard' || el.id === 'top' ||
+          (el.classList && (el.classList.contains('site-header') ||
+            el.classList.contains('block') || el.classList.contains('features') ||
+            el.classList.contains('how') || el.classList.contains('site-footer')))
+      });
+      const img = canvas.toDataURL('image/png');
+      if (!pdf) { pdf = new jsPDF({ orientation:'landscape', unit:'in', format:'a4' }); last = addImageToPdf(pdf, img, true); }
+      else last = addImageToPdf(pdf, img, false);
+    }
+    const stamp = people.length === 1
+      ? people[0].name.replace(/[\\/:*?"<>|]+/g, '').trim()
+      : people.length + 'คน';
+    pdf.save('ป้ายชื่อ_' + (stamp || 'ทั้งหมด') + '.pdf');
+    document.getElementById('successMsg').textContent =
+      'สร้างแล้ว ' + people.length + ' ป้าย (ไฟล์เดียว ' + people.length + ' หน้า) — ขนาดต่อหน้า ≈ ' + last.w.toFixed(2) + '×' + last.h.toFixed(2) + ' นิ้ว';
+    setStatus('สร้างสำเร็จทั้งหมด ' + people.length + ' ป้าย — ขนาดต่อหน้า ≈ ' + last.w.toFixed(2) + '×' + last.h.toFixed(2) + ' นิ้ว', 'is-ok');
+    if (!silent) goStep(4);
+  } catch (err) {
+    console.error(err);
+    setStatus('สร้าง PDF ไม่สำเร็จ: ' + err.message, 'is-error');
+  } finally {
+    if (savedParent) savedParent.appendChild(stageInner);
+    zoom = savedZoom;
+    stageInner.style.transform = 'scale(' + zoom + ')';
+    nameInput.value = savedName; positionInput.value = savedPos;
+    render();
+    nextBtn.disabled = false; backBtn.disabled = false;
+  }
+}
+
+/* ============ init ============ */
+renderThemeGallery();
+renderDesignGrid();
+applyTheme('floral-blue');
+renderPeopleList();
+render();
+document.getElementById('tagSheetHost').hidden = false;
+moveStageTo(1);
+goStep(1);
+</script>
+</body>
+</html>
